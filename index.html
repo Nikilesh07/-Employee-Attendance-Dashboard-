@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Attendance Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#dbeafe,#f8fafc);
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:linear-gradient(90deg,#0f172a,#c123ff,#2563eb);
+color:white;
+box-shadow:0 8px 20px rgba(0,0,0,.3);
+position:sticky;
+top:0;
+z-index:999;
+}
+.logo{
+width:80px;
+height:80px;
+background:linear-gradient(135deg,#f2802f,#eb2525);
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:34px;
+font-weight:bold;
+color:white;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+.title h1{
+font-size:28px;
+}
+
+.title p{
+font-size:14px;
+color:#dbeafe;
+margin-top:4px;
+}
+
+.clock{
+text-align:right;
+}
+
+.clock h2{
+font-size:30px;
+}
+
+.clock p{
+font-size:14px;
+color:#ddd;
+}
+
+/* Welcome */
+
+.welcome{
+background:#ff9800;
+color:white;
+padding:12px;
+font-weight:bold;
+font-size:17px;
+}
+
+/* Cards */
+
+.container{
+width:95%;
+margin:auto;
+margin-top:30px;
+}
+
+.card{
+background:rgba(255,255,255,.8);
+backdrop-filter:blur(10px);
+border-radius:20px;
+padding:25px;
+box-shadow:0 8px 20px rgba(0,0,0,.1);
+margin-bottom:30px;
+animation:fade 1s;
+}
+
+.card h2{
+margin-bottom:20px;
+color:#1e3a8a;
+}
+
+/* Form */
+
+form{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.input-group{
+display:flex;
+flex-direction:column;
+}
+
+.input-group label{
+margin-bottom:6px;
+font-weight:600;
+}
+
+.input-group input{
+padding:12px;
+border:1px solid #ccc;
+border-radius:10px;
+outline:none;
+transition:.3s;
+}
+
+.input-group input:focus{
+border-color:#2563eb;
+box-shadow:0 0 10px rgba(37,99,235,.4);
+}
+
+/* Button */
+
+.btn{
+margin-top:15px;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#2563eb;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+background:#1d4ed8;
+}
+
+/* Search */
+
+.search-box{
+margin-bottom:20px;
+}
+
+.search-box input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+/* Table */
+
+table{
+width:100%;
+border-collapse:collapse;
+overflow:hidden;
+border-radius:15px;
+}
+
+th{
+background:#2563eb;
+color:white;
+padding:15px;
+}
+
+td{
+padding:15px;
+text-align:center;
+background:white;
+}
+
+tr:nth-child(even){
+background:#f3f4f6;
+}
+
+.status{
+padding:7px 14px;
+border-radius:20px;
+color:white;
+font-weight:bold;
+}
+
+.excellent{
+background:#16a34a;
+}
+
+.good{
+background:#2563eb;
+}
+
+.average{
+background:#f59e0b;
+}
+
+.poor{
+background:#dc2626;
+}
+
+/* Action Buttons */
+
+.edit{
+background:#f59e0b;
+color:white;
+padding:8px 12px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.delete{
+background:#dc2626;
+color:white;
+padding:8px 12px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin-left:5px;
+}
+
+/* Footer */
+
+footer{
+background:#0f172a;
+color:white;
+padding:20px;
+text-align:center;
+margin-top:40px;
+}
+
+/* Animations */
+
+@keyframes spin{
+100%{
+transform:rotate(360deg);
+}
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+text-align:center;
+gap:15px;
+}
+
+.clock{
+text-align:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo-section">
+
+<div class="logo-box">
+<div class="logo">IT</div>
+</div>
+
+<div class="title">
+<h1>Employee Attendance Dashboard</h1>
+<p>Professional Attendance Management System</p>
+</div>
+
+</div>
+
+<div class="clock">
+<h2 id="time">00:00:00</h2>
+<p id="date">Loading...</p>
+</div>
+
+</header>
+
+<div class="welcome">
+<marquee>
+Welcome to  IT Company Employee Attendance Dashboard 
+</marquee>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Employee Attendance Form</h2>
+<form id="attendanceForm">
+
+<div class="input-group">
+<label>Employee ID</label>
+<input type="text" id="empId" placeholder="Enter Employee ID" required>
+</div>
+
+<div class="input-group">
+<label>Employee Name</label>
+<input type="text" id="empName" placeholder="Enter Employee Name" required>
+</div>
+
+<div class="input-group">
+<label>Department</label>
+<input type="text" id="department" placeholder="Enter Department" required>
+</div>
+
+<div class="input-group">
+<label>Working Days</label>
+<input type="number" id="workingDays">
+</div>
+
+<div class="input-group">
+<label>Present Days</label>
+<input type="number" id="presentDays">
+</div>
+
+<div class="input-group">
+<label>Leave Days</label>
+<input type="number" id="leaveDays">
+</div>
+
+<div class="input-group">
+<label>Date</label>
+<input type="date" id="attendanceDate" required>
+</div>
+
+<div class="input-group">
+<label>Shift</label>
+<input type="text" id="shift" placeholder="Morning / Evening">
+</div>
+
+<button class="btn" type="submit">
+Submit Attendance
+</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h2>Attendance Report</h2>
+
+<div class="search-box">
+<input type="text" id="search" placeholder="🔍 Search by Employee ID or Name">
+</div>
+
+<table id="reportTable">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Department</th>
+
+<th>Date</th>
+
+<th>Shift</th>
+
+<th>Attendance %</th>
+
+<th>Status</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<!-- Data will appear here -->
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="card">
+
+<h2>Attendance Statistics</h2>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
+
+<div style="background:#2563eb;color:white;padding:25px;border-radius:15px;text-align:center;">
+<h3>Total Employees</h3>
+<h1 id="totalEmp">0</h1>
+</div>
+
+<div style="background:#16a34a;color:white;padding:25px;border-radius:15px;text-align:center;">
+<h3>Excellent</h3>
+<h1 id="excellentCount">0</h1>
+</div>
+
+<div style="background:#f59e0b;color:white;padding:25px;border-radius:15px;text-align:center;">
+<h3>Average</h3>
+<h1 id="averageCount">0</h1>
+</div>
+
+<div style="background:#dc2626;color:white;padding:25px;border-radius:15px;text-align:center;">
+<h3>Poor</h3>
+<h1 id="poorCount">0</h1>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+<h3>Employee Attendance Dashboard</h3>
+
+<p>© 2026 All Rights Reserved |</p>
+
+</footer>
+
+<script>
+    let employees = JSON.parse(localStorage.getItem("employees")) || [];
+
+let editIndex = -1;
+
+const tbody = document.querySelector("#reportTable tbody");
+
+function updateClock(){
+
+const now = new Date();
+
+document.getElementById("time").innerHTML =
+now.toLocaleTimeString();
+
+document.getElementById("date").innerHTML =
+now.toDateString();
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+function saveData(){
+
+localStorage.setItem("employees",JSON.stringify(employees));
+
+}
+
+function updateStats(){
+
+document.getElementById("totalEmp").innerHTML = employees.length;
+
+let excellent=0;
+let average=0;
+let poor=0;
+
+employees.forEach(emp=>{
+
+if(emp.status=="Excellent")
+excellent++;
+
+else if(emp.status=="Average")
+average++;
+
+else if(emp.status=="Poor")
+poor++;
+
+});
+
+document.getElementById("excellentCount").innerHTML=excellent;
+
+document.getElementById("averageCount").innerHTML=average;
+
+document.getElementById("poorCount").innerHTML=poor;
+
+}
+
+function displayEmployees(){
+
+tbody.innerHTML="";
+
+employees.forEach((emp,index)=>{
+
+let cls="good";
+
+if(emp.status=="Excellent")
+cls="excellent";
+
+else if(emp.status=="Average")
+cls="average";
+
+else if(emp.status=="Poor")
+cls="poor";
+
+tbody.innerHTML +=`
+
+<tr>
+
+<td>${emp.id}</td>
+
+<td>${emp.name}</td>
+
+<td>${emp.department}</td>
+
+<td>${emp.date}</td>
+
+<td>${emp.shift}</td>
+
+<td>${emp.attendance}%</td>
+
+<td>
+
+<span class="status ${cls}">
+${emp.status}
+</span>
+
+</td>
+
+<td>
+
+<button class="edit"
+onclick="editEmployee(${index})">
+
+Edit
+
+</button>
+
+<button class="delete"
+onclick="deleteEmployee(${index})">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+updateStats();
+
+saveData();
+
+}
+
+document.getElementById("attendanceForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let id=document.getElementById("empId").value;
+
+let name=document.getElementById("empName").value;
+
+let department=document.getElementById("department").value;
+
+let working=parseInt(document.getElementById("workingDays").value);
+
+let present=parseInt(document.getElementById("presentDays").value);
+
+let leave=parseInt(document.getElementById("leaveDays").value);
+
+let date=document.getElementById("attendanceDate").value;
+
+let shift=document.getElementById("shift").value;
+
+if(present>working){
+
+alert("Present days cannot exceed working days.");
+
+return;
+
+}
+
+if(leave>working){
+
+alert("Leave days cannot exceed working days.");
+
+return;
+
+}
+
+let attendance=((present/working)*100).toFixed(2);
+
+let status="Poor";
+
+if(attendance>=90){
+
+status="Excellent";
+
+}
+
+else if(attendance>=75){
+
+status="Good";
+
+}
+
+else if(attendance>=50){
+
+status="Average";
+
+}
+
+let obj={
+
+id,
+
+name,
+
+department,
+
+date,
+
+shift,
+
+attendance,
+
+status
+
+};
+
+if(editIndex==-1){
+
+employees.push(obj);
+
+}
+
+else{
+
+employees[editIndex]=obj;
+
+editIndex=-1;
+
+}
+
+displayEmployees();
+
+this.reset();
+
+});
+
+function deleteEmployee(index){
+
+if(confirm("Delete this employee?")){
+
+employees.splice(index,1);
+
+displayEmployees();
+
+}
+
+}
+
+function editEmployee(index){
+
+let emp=employees[index];
+
+document.getElementById("empId").value=emp.id;
+
+document.getElementById("empName").value=emp.name;
+
+document.getElementById("department").value=emp.department;
+
+document.getElementById("attendanceDate").value=emp.date;
+
+document.getElementById("shift").value=emp.shift;
+
+document.getElementById("workingDays").value=30;
+
+document.getElementById("presentDays").value=
+Math.round((emp.attendance*30)/100);
+
+document.getElementById("leaveDays").value=
+30-Math.round((emp.attendance*30)/100);
+
+editIndex=index;
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+}
+
+document.getElementById("search")
+.addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+let rows=document.querySelectorAll("#reportTable tbody tr");
+
+rows.forEach(row=>{
+
+let txt=row.innerText.toLowerCase();
+
+row.style.display=
+txt.includes(value)?"":"none";
+
+});
+
+});
+
+displayEmployees();
+</script>
+
+</body>
+</html>
